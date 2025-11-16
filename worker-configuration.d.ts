@@ -13,6 +13,8 @@ declare namespace Cloudflare {
 		AUTUMN_SECRET_KEY: string;
 		RUNABLE_SECRET: string;
 		ADMIN_EMAIL: string;
+		STRIPE_SECRET_KEY: string;
+		STRIPE_WEBHOOK_SECRET: string;
 		D1: D1Database;
 		ASSETS: Fetcher;
 	}

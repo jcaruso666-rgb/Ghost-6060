@@ -7,6 +7,7 @@ import Dashboard from "@/pages/dashboard";
 import Home from "@/pages/home";
 import SignIn from "@/pages/sign-in";
 import SignUp from "@/pages/sign-up";
+import Subscription from "@/pages/subscription";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 export function App() {
@@ -16,8 +17,20 @@ export function App() {
         <Route path="/" element={<Home />} />
 
         {/* Authentication routes */}
+        <Route path="/auth/login" element={<SignIn />} />
+        <Route path="/auth/signup" element={<SignUp />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
+
+        {/* Subscription routes */}
+        <Route
+          path="/subscription"
+          element={
+            <RequireAuth>
+              <Subscription />
+            </RequireAuth>
+          }
+        />
 
         {/* Billing routes */}
         <Route
@@ -50,6 +63,14 @@ export function App() {
         {/* Admin Dashboard */}
         <Route
           path="/admin"
+          element={
+            <RequireAdmin>
+              <Dashboard />
+            </RequireAdmin>
+          }
+        />
+        <Route
+          path="/dashboard"
           element={
             <RequireAdmin>
               <Dashboard />

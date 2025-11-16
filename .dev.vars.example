@@ -1,0 +1,16 @@
+# Stripe Configuration
+# Get your keys from https://dashboard.stripe.com/apikeys
+STRIPE_SECRET_KEY=sk_test_your_secret_key_here
+
+# Get webhook secret from https://dashboard.stripe.com/webhooks
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret_here
+
+# Database
+DATABASE_URL=your_database_url_here
+
+# Better Auth
+BETTER_AUTH_SECRET=your_auth_secret_here
+BETTER_AUTH_URL=http://localhost:5173
+
+# AI/OpenAI (if using)
+OPENAI_API_KEY=sk-your_openai_key_here

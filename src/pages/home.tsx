@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, Radio, Activity, Save, Settings, FileText, RotateCcw, Shuffle, Zap } from 'lucide-react';
+import { Play, Pause, Radio, Activity, Save, Settings, FileText, RotateCcw, Shuffle, Zap, Crown, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Card } from '@/components/ui/card';
@@ -8,6 +9,10 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/hooks/use-auth';
+import { useSubscription } from '@/hooks/use-subscription';
+import { Paywall } from '@/components/paywall';
 
 type ScanMode = 'sweep' | 'burst' | 'reverse' | 'random';
 type NoiseType = 'static' | 'brown' | 'pink';
@@ -43,6 +48,10 @@ const FM_MIN = 87.5;
 const FM_MAX = 108.0;
 
 export default function Home() {
+  const navigate = useNavigate();
+  const { user, isLoading: authLoading } = useAuth();
+  const { subscription, isLoading: subLoading, hasAccess } = useSubscription();
+
   const [isScanning, setIsScanning] = useState(false);
   const [frequency, setFrequency] = useState(FM_MIN);
   const [scanMode, setScanMode] = useState<ScanMode>('sweep');
@@ -316,6 +325,47 @@ export default function Home() {
     return 'CRITICAL';
   };
 
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate('/auth/login');
+    }
+  }, [user, authLoading, navigate]);
+
+  if (authLoading || subLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="space-y-4 text-center">
+          <Skeleton className="h-12 w-48 mx-auto" />
+          <Skeleton className="h-96 w-full max-w-4xl mx-auto" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  if (!hasAccess) {
+    return (
+      <div className="min-h-screen w-full relative">
+        <div className="absolute top-4 right-4 z-50">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate('/subscription')}
+            className="gap-2"
+          >
+            <User className="h-4 w-4" />
+            My Account
+          </Button>
+        </div>
+        <Paywall 
+          title="Unlock Ghost Box Pro"
+          description="Subscribe to access all paranormal investigation features including RF scanning, EMF detection, and session recording"
+        />
+      </div>
+    );
+  }
+
   return (
     <div 
       className="min-h-screen w-full relative overflow-hidden"
@@ -323,6 +373,23 @@ export default function Home() {
         background: 'linear-gradient(to bottom, rgb(0, 0, 0), rgb(10, 10, 15))',
       }}
     >
+      <div className="absolute top-4 right-4 z-50 flex gap-2">
+        {subscription?.isLifetime && (
+          <Badge className="bg-yellow-500/10 text-yellow-500 border-yellow-500/20">
+            <Crown className="h-3 w-3 mr-1" />
+            Lifetime
+          </Badge>
+        )}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => navigate('/subscription')}
+          className="gap-2"
+        >
+          <User className="h-4 w-4" />
+          My Account
+        </Button>
+      </div>
       <div 
         className="absolute inset-0 opacity-10"
         style={{
