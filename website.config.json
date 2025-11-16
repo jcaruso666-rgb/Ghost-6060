@@ -1,13 +1,13 @@
 {
   "site": {
-    "name": "Minimal Starter",
-    "tagline": "Your Creative Canvas",
-    "description": "A clean, minimal starter template providing the perfect foundation for your next project. Built with modern tools and ready for your creativity.",
-    "ogImage": "/og-image.png",
+    "name": "Ghost Box Pro",
+    "tagline": "Professional Paranormal Investigation Tool",
+    "description": "The ultimate ghost box app for paranormal investigators. Features radio frequency scanning, EMF detection, white noise generation, and real-time spirit communication logging.",
+    "ogImage": "/ghost-box-logo-cigxm.png",
     "twitterHandle": "",
     "contact": {
-      "email": "contact@example.com",
-      "company": "Your Company",
+      "email": "contact@ghostboxpro.com",
+      "company": "Ghost Box Pro",
       "address": ""
     },
     "legal": {
