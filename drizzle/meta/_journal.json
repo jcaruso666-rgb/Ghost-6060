@@ -8,6 +8,13 @@
       "when": 1760705761704,
       "tag": "0000_wonderful_mathemanic",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1763274507626,
+      "tag": "0001_crazy_beyonder",
+      "breakpoints": true
     }
   ]
 }

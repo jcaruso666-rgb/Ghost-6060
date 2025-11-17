@@ -173,7 +173,8 @@ export const stripeRoutes = new Hono<HonoContext>()
           const subscriptionId = session.subscription as string;
 
           if (userId && subscriptionId) {
-            const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+            const subscriptionResponse = await stripe.subscriptions.retrieve(subscriptionId);
+            const subscription = subscriptionResponse as any;
             
             await db.insert(userSubscriptions).values({
               id: crypto.randomUUID(),
@@ -182,7 +183,7 @@ export const stripeRoutes = new Hono<HonoContext>()
               stripeSubscriptionId: subscriptionId,
               stripePriceId: subscription.items.data[0]?.price.id || '',
               status: subscription.status,
-              currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+              currentPeriodEnd: new Date((subscription.current_period_end || Date.now() / 1000) * 1000),
               isLifetime: false,
             }).onConflictDoUpdate({
               target: userSubscriptions.userId,
@@ -191,7 +192,7 @@ export const stripeRoutes = new Hono<HonoContext>()
                 stripeSubscriptionId: subscriptionId,
                 stripePriceId: subscription.items.data[0]?.price.id || '',
                 status: subscription.status,
-                currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+                currentPeriodEnd: new Date((subscription.current_period_end || Date.now() / 1000) * 1000),
                 updatedAt: new Date(),
               },
             });
@@ -201,7 +202,7 @@ export const stripeRoutes = new Hono<HonoContext>()
 
         case 'customer.subscription.updated':
         case 'customer.subscription.deleted': {
-          const subscription = event.data.object as Stripe.Subscription;
+          const subscription = event.data.object as any;
           const customerId = subscription.customer as string;
 
           const existingSub = await db.query.userSubscriptions.findFirst({
@@ -212,7 +213,7 @@ export const stripeRoutes = new Hono<HonoContext>()
             await db.update(userSubscriptions)
               .set({
                 status: subscription.status,
-                currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+                currentPeriodEnd: new Date((subscription.current_period_end || Date.now() / 1000) * 1000),
                 cancelAtPeriodEnd: subscription.cancel_at_period_end,
                 updatedAt: new Date(),
               })

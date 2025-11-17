@@ -253,12 +253,7 @@ export default function Home() {
     }
   }, [volume]);
 
-  useEffect(() => {
-    const stored = localStorage.getItem('ghostbox-history');
-    if (stored) {
-      setSessionHistory(JSON.parse(stored));
-    }
-  }, []);
+
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -286,7 +281,6 @@ export default function Home() {
         
         const newHistory = [session, ...sessionHistory].slice(0, 50);
         setSessionHistory(newHistory);
-        localStorage.setItem('ghostbox-history', JSON.stringify(newHistory));
         
         sessionStartRef.current = null;
         setSessionTime(0);
