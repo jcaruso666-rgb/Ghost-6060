@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { authClient } from "@/lib/auth";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
 import { z } from "zod/v4";
 import { useState } from "react";
@@ -30,7 +31,13 @@ const formSchema = z.object({
 
 export default function SignIn() {
   const [error, setError] = useState<string | null>(null);
-  const form = useForm<z.infer<typeof formSchema>>();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
   
   const onSubmitHandler = form.handleSubmit(async (data) => {
     try {

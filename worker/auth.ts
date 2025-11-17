@@ -60,20 +60,14 @@ export const createAuth = (
             if (user.email === env?.ADMIN_EMAIL) {
               return {
                 data: {
-                  // Ensure to return Better-Auth named fields, not the original field names in your database.
                   ...user,
-                  firstName: user.name.split(" ")[0],
-                  lastName: user.name.split(" ")[1],
                   role: "admin",
                 },
               };
             }
             return {
               data: {
-                // Ensure to return Better-Auth named fields, not the original field names in your database.
                 ...user,
-                firstName: user.name.split(" ")[0],
-                lastName: user.name.split(" ")[1],
               },
             };
           },
